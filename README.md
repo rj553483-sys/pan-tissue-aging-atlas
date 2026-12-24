@@ -5,7 +5,7 @@
 
 **Empirical Random-Effects Cross-Tissue Meta-Analysis and Methodological Audit**
 
-- **Author:** Jacob J. Rasmussen — Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA (ORCID: [0009-0009-7084-6523](https://orcid.org/0009-0009-7084-6523))
+- **Author:** Jacob J. Rasmussen — Independent Researcher, Wisconsin, USA (ORCID: [0009-0009-7084-6523](https://orcid.org/0009-0009-7084-6523))
 - **Version:** `v10.0.0` (December 24, 2026)
 - **Zenodo Version DOI:** [10.5281/zenodo.25610752](https://doi.org/10.5281/zenodo.25610752)
 - **Zenodo Concept DOI (all versions):** [10.5281/zenodo.25610751](https://doi.org/10.5281/zenodo.25610751)

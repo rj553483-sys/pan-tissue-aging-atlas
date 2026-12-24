@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Pan-Tissue Aging Atlas v10.0 — DerSimonian-Laird Random-Effects Cross-Tissue Meta-Analysis
-Author: Jacob J. Rasmussen (Independent Researcher, CVTC STEM Division; ORCID: 0009-0009-7084-6523)
+Author: Jacob J. Rasmussen (Independent Researcher, Wisconsin, USA; ORCID: 0009-0009-7084-6523)
 
 Reproducible random-effects meta-analysis across 31 clean, de-confounded empirical human cohorts:
   - 17 NCBI GEO cohorts (n = 603 de-confounded independent samples; derived from 727 primary profiles):
