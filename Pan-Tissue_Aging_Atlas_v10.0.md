@@ -1,6 +1,6 @@
 # Pan-Tissue Aging Atlas v10.0: Empirical Random-Effects Cross-Tissue Meta-Analysis and Methodological Audit
 
-Author: Jacob J. Rasmussen (Independent Researcher, CVTC STEM Division, Chippewa Valley Technical College)  
+Author: Jacob J. Rasmussen — Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA  
 ORCID: 0009-0009-7084-6523  
 Zenodo Version DOI (v10.0): https://doi.org/10.5281/zenodo.25610752  
 Zenodo Concept DOI (all versions): https://doi.org/10.5281/zenodo.25610751  
@@ -69,6 +69,10 @@ Total clean meta-analysis sample size: 6,694 de-confounded independent human sam
 
 ## 1.2 DerSimonian–Laird Random-Effects Meta-Analysis Formulation
 
+Upstream cohort preprocessing follows standard empirical-Bayes moderated linear modeling for microarrays (limma; Ritchie et al. 2015) and negative-binomial generalized linear modeling for raw RNA-seq counts (DESeq2; Love et al. 2014), with within-cohort age effects standardized on a common scale prior to cross-study synthesis.
+
+Upstream cohort preprocessing follows standard empirical-Bayes moderated linear modeling for microarrays (limma; Ritchie et al. 2015) and negative-binomial generalized linear modeling for raw RNA-seq counts (DESeq2; Love et al. 2014), with within-cohort age effects standardized on a common scale prior to cross-study synthesis.
+
 Because the 31 cohorts span mixed experimental designs (22 continuous-age regression cohorts and 9 binary old-vs-young contrast cohorts) and mixed platforms (Affymetrix microarrays and Illumina RNA-seq), raw regression slopes are on incommensurable scales across binary vs. continuous studies. We therefore employ a two-tier random-effects framework:
 
 1\. Primary 31-Cohort Scale-Free Estimator (Fisher's z of Partial Correlation): For each gene in cohort i with sample size n_i, covariate count k_cov,i, and residual degrees of freedom df_i = n_i - 2 - k_cov,i, the OLS age t-statistic is converted to its exact partial correlation r_i = t_i / sqrt(t_i^2 + df_i) and Fisher's z-transform z_i = atanh(r_i) with exact sampling variance v_i = 1 / (df_i - 1). For every gene measured in k \>= 10 cohorts (N = 22,746 genes), we compute fixed-effect weights w_i = 1/v_i, Cochran's heterogeneity Q = sum(w_i  (z_i - theta_FE)^2), Higgins' I^2 = max(0, (Q - (k - 1))/Q)  100%, DerSimonian–Laird between-study variance tau^2 = max(0, (Q - (k - 1))/C), random-effects weights w_i = 1 / (v_i + tau^2), pooled effect theta_RE = sum(w_i z_i) / sum(w_i), SE_RE = 1 / sqrt(sum(w_i)), pooled partial correlation r_RE = tanh(theta_RE), meta-Z = theta_RE / SE_RE, two-sided p_meta, and Benjamini–Hochberg q_BH.  
@@ -128,6 +132,10 @@ Biological Interpretation: The cross-platform validated apex directly recapitula
 • BDH1 (Z = -7.11, I² = 30.4%), OPA3 (Z = -6.54, I² = 46.9%), and SLC25A23 (Z = -6.06) reflect conserved mitochondrial bioenergetic and Ca2+-transport decline, while RGS1 (Z = +7.62), CP (ceruloplasmin, Z = +6.84), FMO3 (Z = +6.88), and protocadherins (PCDHB7, PCDHB16) capture immune/acute-phase and cell-adhesion remodeling.
 
 ## 2.3 Canonical Mitochondrial OXPHOS/TCA Consensus & Replicated Prior-Literature Candidates
+
+The empirical v10.0 consensus aligns with prior multi-cohort human and mammalian aging transcriptomes, including peripheral blood meta-analysis (Peters et al. 2015), cross-tissue mammalian meta-analysis (Palmer et al. 2021), and curated human aging-gene catalogs in GenAge/HAGR (Tacutu et al. 2018).
+
+The empirical v10.0 consensus aligns with prior multi-cohort human and mammalian aging transcriptomes, including peripheral blood meta-analysis (Peters et al. 2015), cross-tissue mammalian meta-analysis (Palmer et al. 2021), and curated human aging-gene catalogs in GenAge/HAGR (Tacutu et al. 2018).
 
 | Gene | Category | k (GEO/GTEx) | Dir | r_RE | meta-Z | q_BH | I² (%) | Sig (↑/↓) | Slope (log2/dec) |  
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |  
