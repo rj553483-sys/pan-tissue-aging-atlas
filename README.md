@@ -1,12 +1,19 @@
 # Pan-Tissue Aging Atlas v10.1
 
+<!-- SCOPE-BOX-START -->
+> **Scope & Limitations (v10.1.1 — Cross-Tissue Meta-Analysis & Pathway Audit):**
+> - **Claim tested:** Whether a 31-cohort (17 GEO + 14 GTEx v8, 22,746 genes) DerSimonian–Laird meta-analysis and competitive pathway audit recover reproducible cross-tissue aging signatures and quantify heterogeneity ($I^2$) and gene-correlation inflation.
+> - **Not proven:** Causal aging mechanisms, cell-type-resolved single-cell trajectories, or full cohort-level gene-correlation independence (partial VIF bound applied across available cohort matrices).
+> - **What would falsify it:** Independent prospective multi-tissue cohorts or single-cell deconvolution showing that the 698-gene consensus panel or VIF-surviving pathways invert direction or collapse to cell-composition artifacts.
+<!-- SCOPE-BOX-END -->
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610751.svg)](https://doi.org/10.5281/zenodo.25610751)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 **Empirical Random-Effects Cross-Tissue Meta-Analysis, Pathway Enrichment, and Methodological Audit**
 
 - **Author:** Jacob J. Rasmussen — Independent Researcher, Wisconsin, USA (ORCID: [0009-0009-7084-6523](https://orcid.org/0009-0009-7084-6523))
-- **Version:** `v10.1.0` (December 24, 2026)
+- **Version:** `v10.1.1` (December 24, 2026)
 - **Zenodo Concept DOI (all versions):** [10.5281/zenodo.25610751](https://doi.org/10.5281/zenodo.25610751)
 - **Prior v10.0.0 Archive DOI:** [10.5281/zenodo.25610752](https://doi.org/10.5281/zenodo.25610752)   
 - **Zenodo Version DOI (v10.1.0):** [10.5281/zenodo.25618325](https://doi.org/10.5281/zenodo.25618325)

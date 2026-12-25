@@ -83,30 +83,46 @@ def make_fig1_volcano(rows, validated):
 
     ax.axvline(0.0, color="#444444", lw=0.8, ls="--", alpha=0.6)
 
-    # Annotate top 10 genes by -log10(p_meta) directly from the CSV
+    # Annotate top 10 genes by -log10(p_meta) with explicit de-collided positions
     top_idx = np.argsort(neglogp)[::-1][:10]
+    custom_pos = {
+        "ZNF518B": (-0.24, 17.6, "left"),
+        "PFN1P2": (0.175, 17.8, "left"),
+        "RP11-817I4.1": (0.175, 16.0, "left"),
+        "RP11-20I20.4": (0.045, 15.6, "right"),
+        "RP11-950C14.7": (0.045, 14.3, "right"),
+        "RGS1": (0.235, 14.4, "left"),
+        "TRIM73": (0.235, 13.3, "left"),
+        "ZDHHC4": (-0.195, 13.6, "right"),
+        "RP11-403A3.2": (0.235, 12.1, "left"),
+        "AC000120.7": (0.055, 11.6, "right"),
+    }
     for rank, idx in enumerate(top_idx):
-        dx = 0.012 if theta[idx] >= 0 else -0.012
-        ha = "left" if theta[idx] >= 0 else "right"
-        dy = (rank % 3 - 1) * 0.45
+        gname = genes[idx]
+        if gname in custom_pos:
+            tx, ty, ha = custom_pos[gname]
+        else:
+            dx = 0.015 if theta[idx] >= 0 else -0.015
+            tx, ty, ha = theta[idx] + dx, neglogp[idx] + (rank % 3 - 1) * 0.6, ("left" if theta[idx] >= 0 else "right")
         ax.annotate(
-            genes[idx],
+            gname,
             xy=(theta[idx], neglogp[idx]),
-            xytext=(theta[idx] + dx, neglogp[idx] + dy),
-            fontsize=7.5,
+            xytext=(tx, ty),
+            fontsize=7.6,
             fontweight="bold",
             ha=ha,
             va="center",
-            arrowprops=dict(arrowstyle="-", lw=0.5, color="#555555", alpha=0.7),
+            arrowprops=dict(arrowstyle="-", lw=0.6, color="#555555", alpha=0.75),
         )
 
+    ax.set_ylim(-0.3, 22.8)
     ax.set_xlabel("DerSimonian-Laird Pooled Fisher's z (Age Partial Correlation)")
     ax.set_ylabel("-log10(p_meta)")
-    ax.set_title("Pan-Tissue Aging Atlas v10.0: Random-Effects Meta-Analysis (22,746 Genes, 31 Cohorts)")
-    ax.legend(frameon=False, loc="upper left", fontsize=8.5)
+    ax.set_title("Pan-Tissue Aging Atlas v10.1: Random-Effects Meta-Analysis (22,746 Genes, 31 Cohorts)")
+    ax.legend(frameon=True, facecolor="white", framealpha=0.88, edgecolor="none", loc="upper left", fontsize=8.3)
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "fig1_volcano_random_effects.png", dpi=220)
-    fig.savefig(FIG_DIR / "fig1_volcano_random_effects.svg")
+    fig.savefig(FIG_DIR / "fig1_volcano_random_effects.png", dpi=220, bbox_inches="tight", pad_inches=0.12)
+    fig.savefig(FIG_DIR / "fig1_volcano_random_effects.svg", bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
 
 
@@ -123,9 +139,11 @@ def make_fig2_cohorts(summary):
     ax.set_yticklabels(labels, fontsize=7.8)
     ax.set_xlabel("Deconfounded Sample Count (n)")
     ax.set_title(
-        f"Cohort Sample Architecture: {summary['n_cohorts']} Cohorts "
+        f"Cohort Sample Architecture: {summary['n_cohorts']} Cohorts\n"
         f"({summary['n_geo_cohorts']} GEO + {summary['n_gtex_tissues']} GTEx v8; "
-        f"Total n = {summary['n_samples_deconfounded']:,})"
+        f"Total n = {summary['n_samples_deconfounded']:,})",
+        fontsize=10.5,
+        pad=8,
     )
     for i, v in enumerate(counts):
         ax.text(v + 6, i, str(v), va="center", fontsize=7.2, color="#222222")
@@ -139,10 +157,10 @@ def make_fig2_cohorts(summary):
         frameon=False,
         loc="lower right",
     )
-    ax.set_xlim(0, max(counts) * 1.12)
+    ax.set_xlim(0, max(counts) * 1.17)
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "fig2_cohort_sample_architecture.png", dpi=220)
-    fig.savefig(FIG_DIR / "fig2_cohort_sample_architecture.svg")
+    fig.savefig(FIG_DIR / "fig2_cohort_sample_architecture.png", dpi=220, bbox_inches="tight", pad_inches=0.14)
+    fig.savefig(FIG_DIR / "fig2_cohort_sample_architecture.svg", bbox_inches="tight", pad_inches=0.14)
     plt.close(fig)
 
 

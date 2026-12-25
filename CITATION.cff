@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this dataset, meta-analysis, or manuscript, please cite it using the metadata below."
 type: dataset
 title: "Pan-Tissue Aging Atlas v10.1: Empirical Random-Effects Cross-Tissue Meta-Analysis, Pathway Enrichment, and Methodological Audit"
-version: "10.1.0"
+version: "10.1.1"
 date-released: "2026-12-24"
 license: CC-BY-4.0
 doi: "10.5281/zenodo.25610751"
@@ -10,16 +10,10 @@ url: "https://github.com/rj553483-sys/pan-tissue-aging-atlas"
 repository-code: "https://github.com/rj553483-sys/pan-tissue-aging-atlas"
 authors:
   - family-names: Rasmussen
-    given-names: Jacob James
+    given-names: Jacob J.
     orcid: "https://orcid.org/0009-0009-7084-6523"
     affiliation: "Independent Researcher, Wisconsin, USA"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25610751"
-    description: "Zenodo concept DOI (all versions)"
-  - type: doi
-    value: "10.5281/zenodo.25618325"
-    description: "Zenodo archive of version 10.1.0"
-  - type: doi
-    value: "10.5281/zenodo.25610752"
-    description: "Zenodo archive of prior version 10.0.0"
+    description: "Zenodo Concept DOI (resolves to latest version)"
