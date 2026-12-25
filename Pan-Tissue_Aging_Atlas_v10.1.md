@@ -1,25 +1,26 @@
-# Pan-Tissue Aging Atlas v10.0: Empirical Random-Effects Cross-Tissue Meta-Analysis and Methodological Audit
+# Pan-Tissue Aging Atlas v10.1: Empirical Random-Effects Cross-Tissue Meta-Analysis, Pathway Enrichment, and Methodological Audit
 
 Author: Jacob J. Rasmussen — Independent Researcher, Wisconsin, USA  
 ORCID: 0009-0009-7084-6523  
-Zenodo Version DOI (v10.0): https://doi.org/10.5281/zenodo.25610752  
+Zenodo Version DOI (v10.1): https://doi.org/10.5281/zenodo.25618325 (prior v10.0 archive: https://doi.org/10.5281/zenodo.25610752)  
 Zenodo Concept DOI (all versions): https://doi.org/10.5281/zenodo.25610751  
 Release Date: December 24, 2026 (America/Chicago, UTC-6)  
-Supersedes: Pan-Tissue Aging Atlas v9.1 (permanently expels all quarantined/unverified legacy gene tables, legacy PC1 claims, and unverified LINCS L1000 combination scores)  
+Supersedes: Pan-Tissue Aging Atlas v10.0 (retains locked 31-cohort DerSimonian–Laird meta-analysis unchanged; adds independently audited v10.1 pathway enrichment, I² heterogeneity power audit, independence-null permutation & VIF sensitivity checks, and LOCO/cross-platform concordance)  
 Primary Artifacts & Provenance:  
 • Reproducible meta-analysis script: scripts/run_v10_meta_analysis.py  
 • Full 22,746-gene random-effects table: results/pan_tissue_v10_meta_analysis.csv (SHA-256: e4dc141bbda1f2c60b7d2f89e48ce167c7ad56684b46243e3be2e6c1a19cbad7)  
 • Sex-locus-purged consensus panel (698 genes, SRY removed): bio/validated_pc1.txt (SHA-256: 00a26b1960ce011b13cbe81f4b4f888dc9181dad17679923d5b3ff7f531443e0)
 
-# Abstract & v10.0 Ground-Truth Release Summary
+# Abstract & v10.1 Ground-Truth Release Summary
 
-Pan-Tissue Aging Atlas v10.0 executes a complete, deterministic DerSimonian–Laird (1986) random-effects cross-tissue meta-analysis across 31 clean, de-confounded human transcriptomic cohorts encompassing 6,694 independent human samples (derived from 6,818 primary profiles across 17 verified NCBI GEO cohorts and 14 GTEx v8 tissues, with GSE52237 excluded for lacking deposited donor age, GSE11882 collapsed from 173 regional profiles to 57 unique donors to remove pseudoreplication, and GSE96750 restricted to 49 adult donors ≥18 years).
+Pan-Tissue Aging Atlas v10.1 builds directly upon the locked v10.0 deterministic DerSimonian–Laird (1986) random-effects cross-tissue meta-analysis across 31 clean, de-confounded human transcriptomic cohorts encompassing 6,694 independent human samples (derived from 6,818 primary profiles across 17 verified NCBI GEO cohorts and 14 GTEx v8 tissues, with GSE52237 excluded for lacking deposited donor age, GSE11882 collapsed from 173 regional profiles to 57 unique donors to remove pseudoreplication, and GSE96750 restricted to 49 adult donors ≥18 years).
 
 All quarantined and unverified legacy artifacts from v9.0–v9.1 have been permanently expelled and replaced with primary empirical outputs:  
+• v10.1 Audited Pathway, Heterogeneity & Concordance Expansion (Section 3.3): Adds descriptive 698-gene panel ORA and two-sided competitive Mann–Whitney U rank enrichment across MSigDB Hallmark 2020, Reactome 2022, and GO Biological Process 2023 (bg = 22,746 genes; 4,997 sets), I² heterogeneity stratification with matched-draw coverage/annotation power analysis, 1,000-permutation independence-null controls paired with a cohort-level gene-correlation VIF sensitivity check, and 31-fold LOCO stability plus GEO (17 cohorts: 12 microarray, 5 RNA-seq) vs. GTEx v8 (RNA-seq, 14 tissues) cross-platform concordance (728/1,517 full-analysis significant sets concordant at q ≤ 0.05 with same sign in both arms).  
 • Pillar 1 (Cohort & Sex-Locus De-Confounding): Retires the unverified legacy n = 740 / PC1 = 64.40% -\> 15.29% claim and purges SRY plus 15 Y-chromosome and X-inactivation loci (RPS4Y1, DDX3Y, UTY, KDM5D, EIF1AY, ZFY, USP9Y, TMSB4Y, NLGN4Y, PRKY, TXLNGY, TTTY14, TTTY15, XIST, TSIX) from bio/validated_pc1.txt.  
 • Pillar 2 (True Random-Effects Pan-Tissue Consensus): Across 22,746 genes tested in k \>= 10 cohorts, 2,882 genes reach genome-wide random-effects significance (q_BH \<= 0.05; 1,203 at q_BH \<= 0.01; 416 at q_BH \<= 0.001), and 698 genes replicate concordantly across both GEO and GTEx v8 (k \>= 20, n_GEO \>= 8, n_GTEx \>= 10, p \< 0.05 in both platforms). The true pan-tissue signature recovers canonical mammalian aging biology — mitochondrial OXPHOS, TCA-cycle, and mitochondrial translation decline (ZNF518B, BDH1, OPA3, SLC25A23, FITM2, DLAT, MRPS33, TRMT10C, ATP5G3, ATP5J, MDH1, DLD) alongside canonical senescence, inflammatory, and ECM/TNF-receptor upregulation (EDA2R, RGS1, CP, CCN2/CTGF, CDKN1A, EFEMP1, FMO2, C5AR1, ATF3, CXCL10).  
 • Explicit Expulsion of Legacy Quarantined Lists: Nine of the 10 flagged unsupported legacy genes (LINC00312, MIR6787, SLIT2, MCAM, CRIM1, PDZD2, EFNB2, RBP4, GREM1) fail pan-tissue random-effects FDR (q_BH \> 0.05) and are permanently expelled; only EEF1A2 reaches modest tissue-enriched significance (q_BH = 0.00635, outside the top 100).  
-• Pillar 3 (Honest Deconvolution Scope & GTEx v8 Replication): Explicitly scopes CIBERSORTx LM22 to 22 blood/hematopoietic leukocyte phenotypes only (deferring solid-tissue parenchymal deconvolution to Tabula Sapiens custom scRNA-seq signature matrices) and replaces the legacy '50/73 = 68.5%' claim with direct 14-tissue GTEx v8 (n = 6,091, SMRIN \>= 6.0, sex + SMTSISCH adjusted) cross-platform validation.  
+• Pillar 3 (Honest Deconvolution Scope & GTEx v8 Concordance): Explicitly scopes CIBERSORTx LM22 to 22 blood/hematopoietic leukocyte phenotypes only (deferring solid-tissue parenchymal deconvolution to Tabula Sapiens custom scRNA-seq signature matrices) and replaces the legacy '50/73 = 68.5%' claim with direct 14-tissue GTEx v8 (n = 6,091, SMRIN \>= 6.0, sex + SMTSISCH adjusted) cross-platform validation.  
 • Pillar 4 (Retirement of Legacy LINCS L1000 Scores): Permanently expels the unverified v9.0/v9.1 single-agent LINCS scores (Rapamycin -0.7300 through Trametinib -0.4950) and multiplicative triple-combination claim (Fa = 0.96), replacing them with a prospective CLUE/LINCS L1000 connectivity framework anchored to the empirical 698-gene v10.0 signature.
 
 # 1\. Pillar 1: De-Confounded Empirical Cohort Architecture & Statistical Design
@@ -177,7 +178,7 @@ In v9.1, 25 legacy consensus genes (tru_master) were quarantined and 10 loci lac
 | RBP4 | 29 (15/14) | down | -2.33 | 0.1029 | 78.7% | 9 (2↑/7↓) | EXPELLED — Driven by tissue-specific GTEx effects with mixed directions (2↑/7↓, I² = 78.7%), fails BH-FDR (q_BH = 0.103). |  
 | SLIT2 | 29 (16/13) | down | -0.34 | 0.8713 | 83.7% | 9 (3↑/6↓) | EXPELLED — Severe cross-tissue directional opposition (3↑ vs 6↓; I² = 83.7%, Z = -0.34, q_BH = 0.871). |
 
-# 3\. Pillar 3: Honest Deconvolution Scope & GTEx v8 Cross-Platform Replication
+# 3\. Pillar 3: Honest Deconvolution Scope & GTEx v8 Cross-Platform Concordance
 
 ## 3.1 CIBERSORTx LM22 Scope Boundary & Tabula Sapiens Roadmap
 
@@ -186,9 +187,93 @@ Bulk tissue differential expression reflects a composite of cell-intrinsic trans
 • Expulsion of Legacy Claim: The unverified v9.0/v9.1 claim of '73 empirical drivers, 50 replicated in GTEx v8 (68.5%)' is retired.  
 • Solid-Tissue Deconvolution Roadmap (Phase 3): Establishing parenchymal cell-intrinsic aging drift in solid organs requires constructing tissue-matched single-cell reference signature matrices from The Tabula Sapiens human multi-organ scRNA-seq atlas (Tabula Sapiens Consortium, 2022, doi:10.1126/science.abl4896, PMID 35549404) and applying CIBERSORTx High-Resolution / MuSiC deconvolution prior to residualizing cell-type fractions.
 
-## 3.2 Executed GTEx v8 Cross-Platform Validation (14 Tissues, n = 6,091)
+## 3.2 Executed GTEx v8 Cross-Platform Concordance (14 Tissues, n = 6,091)
 
 Across 14 Atlas-matched GTEx v8 tissues (SMRIN \>= 6.0, where SMRIN = RNA Integrity Number, controlling for biological sex and SMTSISCH = postmortem ischemic time in minutes; n = 6,091 samples), independent GTEx-only vs. GEO-only random-effects pooling confirms 698 genes with concordant directional sign and p \< 0.05 in both platforms (q_BH \<= 0.05 overall). High-sample GTEx tissues (Muscle_Skeletal n=796, Whole_Blood n=746, Skin_Sun_Exposed n=667, Artery_Tibial n=619, Adipose_Subcutaneous n=592) provide deep statistical power, while smaller tissues (Kidney_Cortex n=53, Liver n=193) remain power-limited and exhibit higher sampling variance appropriately down-weighted by inverse-variance random-effects pooling.
+
+
+## 3.3 Pathway Enrichment, Heterogeneity Sensitivity & Cross-Platform Concordance (v10.1 Verified Expansion)
+
+To test whether the locked v10.0 gene-level meta-analysis (22,746 tested genes at k ≥ 10; 2,882 at BH q ≤ 0.05; 698-gene consensus panel) organizes into coherent biological pathways—and to evaluate heterogeneity, null calibration, gene–gene correlation, and stability—we executed an independently audited downstream enrichment suite across three Enrichr gene-set snapshots: **MSigDB Hallmark 2020** (50/50 sets tested), **Reactome 2022** (1,414/1,818 sets tested), and **GO Biological Process 2023** (3,533/5,407 sets tested; 4,997 sets total within the 10–500 background-gene window). All 22,746 tested genes form the background universe (14,164 / 22,746 = 62.3% map to at least one tested set). Benjamini–Hochberg (BH) FDR control is applied within each library and query/stratum. All results were independently recomputed from locked inputs with zero arithmetic discrepancies (ORA p/q max relative diff ≤ 3.5e-15; rank MWU z/q max abs diff ≤ 4.4e-15).
+
+### 3.3.1 Descriptive ORA of the 698-Gene Panel & Competitive Mann–Whitney U Rank Enrichment
+
+Two complementary enrichment methods were run: (1) **one-sided hypergeometric over-representation analysis (ORA)** of the 698-gene panel split by direction (206 up, 492 down), which is **strictly descriptive** because the 698-gene panel was pre-selected on significance (q ≤ 0.05), cohort coverage (k ≥ 20), and cross-platform concordance; and (2) **two-sided competitive Mann–Whitney U (MWU) rank-sum enrichment** of set members versus non-members on the full 31-cohort DerSimonian–Laird `meta_z` (tie-corrected normal approximation; explicitly a competitive MWU test, not weighted running-sum GSEA).
+
+Under descriptive ORA (BH q ≤ 0.05), `panel698_up` (K = 206) enriches 18 Hallmark, 6 Reactome, and 61 GO BP sets, while `panel698_down` (K = 492) enriches 6 Hallmark, 88 Reactome, and 51 GO BP sets. Under competitive MWU rank enrichment on `meta_z`, 33/50 Hallmark (17 up, 16 down), 542/1,414 Reactome (84 up, 458 down), and 942/3,533 GO BP (436 up, 506 down) sets reach BH q ≤ 0.05 under the independence assumption. All tables below are **strictly sorted by p-value** with zero selective ordering.
+
+**Table 3.1. Strictly p-sorted descriptive ORA top hits for the 698-gene consensus panel (BH q ≤ 0.05; descriptive only due to panel selection circularity).**
+
+| Direction | Library | Rank | Term | Overlap k / Set | Fold | p | BH q |
+|---|---|---:|---|---:|---:|---:|---:|
+| Up (K=206) | Hallmark | 1 | Interferon Gamma Response | 27/198 | 15.06 | 4.667e-24 | 2.334e-22 |
+| Up (K=206) | Hallmark | 2 | Interferon Alpha Response | 11/95 | 12.79 | 1.034e-09 | 2.585e-08 |
+| Up (K=206) | Hallmark | 3 | Allograft Rejection | 14/195 | 7.93 | 3.114e-09 | 4.741e-08 |
+| Up (K=206) | Hallmark | 4 | KRAS Signaling Up | 14/198 | 7.81 | 3.793e-09 | 4.741e-08 |
+| Up (K=206) | Hallmark | 5 | Epithelial Mesenchymal Transition | 13/199 | 7.21 | 3.563e-08 | 2.701e-07 |
+| Up (K=206) | Hallmark | 6 | Complement | 13/200 | 7.18 | 3.781e-08 | 2.701e-07 |
+| Up (K=206) | Hallmark | 7 | Inflammatory Response | 13/200 | 7.18 | 3.781e-08 | 2.701e-07 |
+| Up (K=206) | Reactome | 1 | Regulation Of Complement Cascade (R-HSA-977606) | 7/45 | 17.18 | 1.530e-07 | 1.157e-04 |
+| Up (K=206) | Reactome | 2 | Molecules Associated With Elastic Fibres (R-HSA-2129379) | 6/28 | 23.66 | 1.637e-07 | 1.157e-04 |
+| Up (K=206) | Reactome | 3 | Complement Cascade (R-HSA-166658) | 7/55 | 14.05 | 6.336e-07 | 2.986e-04 |
+| Up (K=206) | Reactome | 4 | Interferon Gamma Signaling (R-HSA-877300) | 8/86 | 10.27 | 1.145e-06 | 3.689e-04 |
+| Up (K=206) | GO BP | 1 | Response To Cytokine (GO:0034097) | 10/122 | 9.05 | 1.704e-07 | 2.438e-04 |
+| Up (K=206) | GO BP | 2 | Inflammatory Response (GO:0006954) | 13/230 | 6.24 | 1.935e-07 | 2.438e-04 |
+| Up (K=206) | GO BP | 3 | Regulation Of Angiogenesis (GO:0045765) | 12/196 | 6.76 | 2.450e-07 | 2.438e-04 |
+| Up (K=206) | GO BP | 4 | Response To Type II Interferon (GO:0034341) | 8/74 | 11.94 | 3.567e-07 | 2.438e-04 |
+| Down (K=492) | Hallmark | 1 | Oxidative Phosphorylation | 47/185 | 11.75 | 9.568e-37 | 4.784e-35 |
+| Down (K=492) | Hallmark | 2 | Myc Targets V1 | 22/196 | 5.19 | 3.207e-10 | 8.016e-09 |
+| Down (K=492) | Hallmark | 3 | Adipogenesis | 20/194 | 4.77 | 9.035e-09 | 1.506e-07 |
+| Down (K=492) | Reactome | 1 | Mitochondrial Translation (R-HSA-5368287) | 33/88 | 17.34 | 2.202e-32 | 1.996e-29 |
+| Down (K=492) | Reactome | 2 | Mitochondrial Translation Elongation (R-HSA-5389840) | 32/82 | 18.04 | 4.234e-32 | 1.996e-29 |
+| Down (K=492) | Reactome | 3 | Mitochondrial Translation Initiation (R-HSA-5368286) | 32/82 | 18.04 | 4.234e-32 | 1.996e-29 |
+| Down (K=492) | Reactome | 4 | Mitochondrial Translation Termination (R-HSA-5419276) | 31/82 | 17.48 | 1.282e-30 | 4.531e-28 |
+| Down (K=492) | Reactome | 5 | Translation (R-HSA-72766) | 47/262 | 8.29 | 2.020e-29 | 5.711e-27 |
+| Down (K=492) | Reactome | 6 | Citric Acid (TCA) Cycle And Respiratory Electron Transport (R-HSA-1428517) | 34/147 | 10.69 | 2.199e-25 | 5.183e-23 |
+| Down (K=492) | GO BP | 1 | Mitochondrial Translation (GO:0032543) | 29/97 | 13.82 | 2.589e-25 | 9.146e-22 |
+| Down (K=492) | GO BP | 2 | Mitochondrial Gene Expression (GO:0140053) | 29/102 | 13.14 | 1.299e-24 | 2.295e-21 |
+
+**Table 3.2. Strictly p-sorted top competitive Mann–Whitney U rank enrichment hits on 31-cohort DerSimonian–Laird `meta_z` (BH q assumes gene independence; see Section 3.3.3 for VIF sensitivity).**
+
+| Direction | Library | Rank | Term | n | Rank z | AUC | p | BH q |
+|---|---|---:|---|---:|---:|---:|---:|---:|
+| Up (z > 0) | Hallmark | 1 | Interferon Gamma Response | 198 | +13.884 | 0.786 | 7.964e-44 | 1.991e-42 |
+| Up (z > 0) | Hallmark | 2 | TNF-alpha Signaling via NF-kB | 199 | +12.695 | 0.761 | 6.269e-37 | 1.045e-35 |
+| Up (z > 0) | Hallmark | 3 | Inflammatory Response | 200 | +10.804 | 0.722 | 3.288e-27 | 3.288e-26 |
+| Up (z > 0) | Hallmark | 4 | Interferon Alpha Response | 95 | +10.146 | 0.801 | 3.465e-24 | 2.652e-23 |
+| Up (z > 0) | Hallmark | 5 | Allograft Rejection | 195 | +10.139 | 0.711 | 3.712e-24 | 2.652e-23 |
+| Up (z > 0) | Reactome | 1 | Immunoregulatory Interactions Between A Lymphoid And A non-Lymphoid Cell (R-HSA-198933) | 118 | +8.685 | 0.731 | 3.803e-18 | 2.837e-16 |
+| Up (z > 0) | Reactome | 2 | Interferon Gamma Signaling (R-HSA-877300) | 86 | +7.633 | 0.738 | 2.292e-14 | 9.903e-13 |
+| Up (z > 0) | GO BP | 1 | Inflammatory Response (GO:0006954) | 230 | +9.572 | 0.683 | 1.046e-21 | 3.359e-19 |
+| Up (z > 0) | GO BP | 2 | Positive Regulation Of Cytokine Production (GO:0001819) | 307 | +9.153 | 0.652 | 5.514e-20 | 1.623e-17 |
+| Down (z < 0) | Hallmark | 1 | Oxidative Phosphorylation | 185 | −15.469 | 0.170 | 5.640e-54 | 2.820e-52 |
+| Down (z < 0) | Hallmark | 2 | Myc Targets V1 | 196 | −12.093 | 0.250 | 1.156e-33 | 1.444e-32 |
+| Down (z < 0) | Hallmark | 3 | E2F Targets | 197 | −8.313 | 0.328 | 9.362e-17 | 5.201e-16 |
+| Down (z < 0) | Reactome | 1 | Citric Acid (TCA) Cycle And Respiratory Electron Transport (R-HSA-1428517) | 147 | −12.405 | 0.204 | 2.466e-35 | 3.487e-32 |
+| Down (z < 0) | Reactome | 2 | Mitochondrial Translation (R-HSA-5368287) | 88 | −12.293 | 0.121 | 9.916e-35 | 7.011e-32 |
+| Down (z < 0) | GO BP | 1 | Mitochondrial Translation (GO:0032543) | 97 | −12.591 | 0.130 | 2.370e-36 | 5.964e-33 |
+| Down (z < 0) | GO BP | 2 | Mitochondrial Gene Expression (GO:0140053) | 102 | −12.563 | 0.140 | 3.376e-36 | 5.964e-33 |
+
+### 3.3.2 I² Heterogeneity Stratification & Low-I² Power, Coverage, and Annotation Audit
+
+Among the 2,882 BH-significant genes, 188 exhibit low between-cohort heterogeneity (I² < 25%: 113 up, 75 down), 2,014 have moderate heterogeneity (I² = 25–75%), and 680 have high heterogeneity (I² > 75%: 222 up, 458 down). Across all three libraries, **zero gene sets are enriched among the 188 low-I² (< 25%) significant genes** (minimum BH q = 1.0 for up/all; 0.256 for down in GO BP), whereas moderate-I² genes enrich 17 Hallmark / 144 Reactome / 41 GO BP sets and high-I² genes enrich 7/9/58 (up) and 2/13/20 (down), including Hallmark Interferon Gamma Response (high-I² up q = 1.649e-07) and Oxidative Phosphorylation (high-I² down q = 3.603e-13; competitive MWU on −I² shows OXPHOS members have higher I² than background, z = −3.422, q = 0.00425).
+
+Crucially, independent matched-draw power testing (`results/pathway/audit_lowI2_power.json`) demonstrates that the I² < 25% zero-enrichment result is **primarily a cohort-coverage, annotation, and power limitation rather than evidence for or against a biologically distinct homogeneous core**:
+• **Coverage and annotation confounding:** The 188 low-I² significant genes are measured in a **median of 13 cohorts** versus **29 cohorts** for other significant genes (129/188 appear in ≤ 15 cohorts; 81/188 have I² = 0; 22 are absent from one arm entirely), and only **56/188 (29.8%)** appear in any tested pathway set versus **68.6%** of other significant genes (and only 3.2% appear in any Hallmark set, versus 24.7% of all 2,882 significant genes and 26.2% of the other significant genes).
+• **Matched-draw null expectation (200 draws per scheme):** Random draws of 188 genes from all 2,882 significant genes yield zero enriched sets 46.5% of the time, whereas **coverage-matched draws yield zero enriched sets 99.5% of the time**, **annotation-matched draws 96.5%**, and **draws matched on both coverage and annotation 100.0% of the time**.
+• **Threshold sensitivity:** Restricting to well-covered significant genes (k ≥ 25 cohorts) with I² < 50% (170 genes) recovers **6 significant Hallmark sets** at q ≤ 0.05: Adipogenesis, Fatty Acid Metabolism, Apoptosis, **Oxidative Phosphorylation**, mTORC1 Signaling, and TNF-alpha Signaling via NF-kB (0 in Reactome and GO BP). Thus, while canonical immune and mitochondrial aging pathways clearly carry substantial cross-tissue heterogeneity, the strict I² < 25% stratum lacks the coverage and annotation density needed to rule a homogeneous core in or out.
+
+### 3.3.3 1,000-Permutation Independence-Null Controls & Gene-Correlation VIF Sensitivity Check
+
+To verify test calibration under gene independence, 1,000 random-list permutations (ORA) and 1,000 `meta_z` gene-label permutations (competitive MWU) were executed with full BH re-estimation (`seed = 20261224`; replicated with a fresh seed in the independent audit). Under this **independence-null** benchmark, the empirical any-hit false-positive rate (fraction of permutations producing ≥ 1 BH q ≤ 0.05 set) is **1.4–1.9% for ORA** and **1.9–4.3% for competitive MWU** (fresh-seed audit: 1.3–2.4% ORA, 1.9–3.3% MWU), and observed library-max |z| values (15.47 Hallmark, 12.40 Reactome, 12.59 GO BP) far exceed independence-null maxima (4.75, 4.90, 4.68).
+
+Because gene-label permutations break gene–gene correlation, parametric BH q-values under independence are anti-conservative for co-regulated pathways. As a cohort-level sensitivity check across genes measured in all 31 cohorts (`results/pathway/audit_set_correlation_vif.csv`), within-set mean pairwise correlation of cohort-level Fisher-z age effects is elevated above background (~0): Hallmark median 0.060 (median implied VIF ~4.2), Interferon Gamma Response 0.156 (**implied VIF = 11.15**), Oxidative Phosphorylation 0.165 (**implied VIF = 9.77**), TNF-alpha Signaling via NF-kB 0.119 (**implied VIF = 12.02**), and Inflammatory Response 0.147 (**implied VIF = 7.76**). Dividing each competitive MWU rank z by `sqrt(VIF)` and re-running BH still retains **26/33 Hallmark**, **465/542 Reactome**, and **808/942 GO BP** sets at q ≤ 0.05 (key Hallmark VIF-adjusted q between 9e-6 and 1.3e-3). The VIF file covers only the 1,210 of 4,997 tested sets with at least 10 member genes measured in all 31 cohorts; the remaining **3,787 of 4,997 tested sets**, including **864 of the 1,517 significant sets** (2 Hallmark, 241 Reactome, 621 GO BP), have no VIF estimate and were **left unadjusted (VIF = 1)** in this sensitivity check. Accordingly, extreme independence-null q-values (1e-22 to 1e-52) should be read as relative ranking strength rather than literal probabilities, while the primary biological directions remain robust.
+
+### 3.3.4 Leave-One-Cohort-Out (LOCO) Stability & GEO vs. GTEx Cross-Platform Concordance
+
+Re-pooling the remaining 30 cohorts by DerSimonian–Laird across all 31 leave-one-cohort-out runs confirms high stability: minimum set-level rank-z Spearman correlation versus the full 31-cohort analysis is **0.9938 (Hallmark)**, **0.9868 (Reactome)**, and **0.9922 (GO BP)**, with **1,157 / 1,517** full-analysis significant sets retained at q ≤ 0.05 with the same direction in all 31/31 runs (30/33 Hallmark, 427/542 Reactome, 700/942 GO BP; all headline Hallmark sets retained 31/31).
+
+Comparing separate competitive MWU rankings in **GEO (17 cohorts: 12 microarray, 5 RNA-seq)** versus **GTEx v8 (RNA-seq, 14 tissues)** yields **728 / 1,517** full-analysis significant sets reaching q ≤ 0.05 with the same sign in both arms (**26/33 Hallmark**, **272/542 Reactome**, **430/942 GO BP**), with pathway-level rank-z Spearman concordance of **ρ = 0.960 (Hallmark)**, **0.768 (Reactome)**, and **0.789 (GO BP)**—substantially exceeding gene-level Spearman concordance (ρ = 0.3984 across 20,208 paired genes). In the smaller GTEx gene universe (20,847 genes), 1 Reactome and 5 GO BP sets fall outside the 10–500 size filter; among all testable sets, GTEx directional sign agreement is **100%** (33/33 Hallmark, 541/541 Reactome, 937/937 GO BP). Because both arms belong to the 31-cohort pool—and because the GEO arm is mixed-platform (5 RNA-seq cohorts: GSE165192, GSE175495, GSE214476, GSE263566, GSE293163) with different tissue mix and smaller sample sizes (n = 9–98 vs. GTEx n = 53–796)—these figures measure **cross-platform concordance and stability**, not independent external replication.
 
 # 4\. Pillar 4: Perturbagen Inversion Framework (Legacy Scores Expelled)
 
@@ -211,6 +296,7 @@ Instead of unverified legacy scores, v10.0 defines a falsifiable prospective con
 
 • Phase 1 (Data Grounding & Cohort QC) — COMPLETED: 18 GEO accessions live-verified (GSE52237 excluded for missing age; GSE11882 donor-averaged; GSE96750 adult-restricted) + 14 GTEx v8 tissues QC-filtered (SMRIN \>= 6.0, sex + SMTSISCH).  
 • Phase 2 (Deterministic Random-Effects Meta-Analysis) — COMPLETED: scripts/run_v10_meta_analysis.py executed across all 31 clean cohorts (n = 6,694 de-confounded samples, 22,746 genes), generating results/pan_tissue_v10_meta_analysis.csv and sex-purged bio/validated_pc1.txt.  
+• Phase 2B (v10.1 Pathway, Heterogeneity, Permutation, VIF & LOCO/Concordance Audit) — COMPLETED: Descriptive 698-gene panel ORA, competitive MWU rank enrichment across 4,997 sets, I² stratification with matched-draw power/coverage/annotation analysis, 1,000-permutation independence-null controls + VIF sensitivity check, and 31-fold LOCO + GEO vs. GTEx cross-platform concordance independently verified and integrated into Section 3.3.  
 • Phase 3 (Deconvolution & Prospective Perturbagen Query) — PENDING: (a) Build Tabula Sapiens tissue-matched scRNA-seq signature matrices for solid-tissue CIBERSORTx/MuSiC deconvolution; (b) execute prospective LINCS L1000 CMap 2020 query on the v10.0 698-gene panel; (c) incorporate donor-level mixed-effects modeling for multi-tissue GTEx donors (accounting for within-donor cross-tissue correlation).  
 • Phase 4 (4-Tier Wet-Lab Validation) — PENDING: Tier 1: RT-qPCR/RNA-seq validation of top v10.0 markers (ZNF518B, EDA2R, BDH1, DLAT, CDKN1A, CCN2) in primary human fibroblasts/endothelial/myoblast aging panels; Tier 2: mitochondrial respirometry (Seahorse OCR/ECAR) & senescence-associated beta-gal assays; Tier 3: primary human organoid/explant dose-response perturbation; Tier 4: pre-registered in vivo mammalian validation.
 
